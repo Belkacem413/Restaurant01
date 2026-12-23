@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://Belkacem413.github.io/Restaurant01/sitemap.xml
