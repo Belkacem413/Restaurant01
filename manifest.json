@@ -1,7 +1,7 @@
 {
-  "name": "belkacem food",
-  "short_name": "belkacem foo",
-  "description": "the best food in the neiborhood",
+  "name": "Belkacem food",
+  "short_name": "Belkacem foo",
+  "description": "the best food in the neighborhod",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
