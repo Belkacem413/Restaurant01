@@ -1,4 +1,4 @@
-const CACHE_NAME = 'menu-pwa-v2';
+const CACHE_NAME = 'menu-pwa-v3';
 const CORE_ASSETS = ['./', './index.html', './manifest.json'];
 
 self.addEventListener('install', (event) => {
@@ -33,7 +33,7 @@ self.addEventListener('fetch', (event) => {
           return res;
         })
         .catch(() => cached);
-      return cached || fetchPromise;
+      return fetchPromise;
     })
   );
 });
