@@ -1,0 +1,428 @@
+{
+  "name": "Belkacem food",
+  "icon_label": "Belkacem food",
+  "city": "عين الذهب المدية",
+  "address_label": "عين الذهب المدية",
+  "tagline": "the best food in the neighborhod",
+  "hours": "9:00/23:00",
+  "maps_url": "https://www.google.com/maps/search/?api=1&query=Belkacem+food+%D8%B9%D9%8A%D9%86+%D8%A7%D9%84%D8%B0%D9%87%D8%A8+%D8%A7%D9%84%D9%85%D8%AF%D9%8A%D8%A9",
+  "phone": "213791097540",
+  "cover_img": "assets/owner-team.jpg",
+  "gallery_imgs": [],
+  "keywords": [
+    "بلقاسم ،مطعم ، المدية ، عين الذهب، أطباق شهية،"
+  ],
+  "categories": [
+    {
+      "id": "regional-specialties",
+      "label": "أطباق جهوية ومناسبات"
+    },
+    {
+      "id": "traditional",
+      "label": "أطباق تقليدية"
+    },
+    {
+      "id": "grills-plats",
+      "label": "مشاوي وصحون"
+    },
+    {
+      "id": "sides-salads",
+      "label": "مقبلات وسلطات"
+    },
+    {
+      "id": "pizza-souffle",
+      "label": "بيتزا وسوفلي"
+    },
+    {
+      "id": "drinks-desserts",
+      "label": "مشروبات وحلويات"
+    },
+    {
+      "id": "legumes",
+      "label": "بقوليات وأطباق شعبية"
+    },
+    {
+      "id": "fast-food",
+      "label": "أكل سريع وساندويتش"
+    },
+    {
+      "id": "desserts-pastries",
+      "label": "حلويات ومعجنات تقليدية"
+    }
+  ],
+  "menu_items": [
+    {
+      "id": 1,
+      "category": "legumes",
+      "categoryName": "بقوليات وأطباق شعبية",
+      "name": "لوبيا باللحم والكرعين",
+      "desc": "فاصوليا بيضاء مطهوة بمرق أحمر متبل مع لحم أو كرعين",
+      "price": 450
+    },
+    {
+      "id": 2,
+      "category": "legumes",
+      "categoryName": "بقوليات وأطباق شعبية",
+      "name": "عدس بالخضر واللحم",
+      "desc": "عدس مطهو مع جزر، بطاطا، ثوم، وكمون",
+      "price": 350
+    },
+    {
+      "id": 3,
+      "category": "legumes",
+      "categoryName": "بقوليات وأطباق شعبية",
+      "name": "حمص بالكمون ودوبارة",
+      "desc": "حمص مطهو متبل بالكمون، زيت الزيتون، والهريسة",
+      "price": 300
+    },
+    {
+      "id": 4,
+      "category": "legumes",
+      "categoryName": "بقوليات وأطباق شعبية",
+      "name": "كرنتيكا",
+      "desc": "فطيرة دقيق الحمص المخبوزة بالكمون والهريسة",
+      "price": 100
+    },
+    {
+      "id": 5,
+      "category": "legumes",
+      "categoryName": "بقوليات وأطباق شعبية",
+      "name": "فول مدمس بالكمون",
+      "desc": "فول مطهو بزيت الزيتون، الكمون، والليمون",
+      "price": 250
+    },
+    {
+      "id": 6,
+      "category": "legumes",
+      "categoryName": "بقوليات وأطباق شعبية",
+      "name": "جلبانة بالقرنون واللحم",
+      "desc": "بازلاء مطهوة بمرق خفيف مع لحم أو قلوب خرشوف",
+      "price": 600
+    },
+    {
+      "id": 7,
+      "category": "legumes",
+      "categoryName": "بقوليات وأطباق شعبية",
+      "name": "لوبيا ماشطو",
+      "desc": "فاصوليا خضراء مطهوة بالثوم والطماطم أو البيض",
+      "price": 350
+    },
+    {
+      "id": 8,
+      "category": "legumes",
+      "categoryName": "بقوليات وأطباق شعبية",
+      "name": "مرقة بطاطا بالحمص",
+      "desc": "مرق أبيض بالزعفران والحمص مع بطاطا ودجاج",
+      "price": 550
+    },
+    {
+      "id": 9,
+      "category": "traditional",
+      "categoryName": "أطباق تقليدية",
+      "name": "كسكس باللحم",
+      "desc": "كسكس تقليدي بالخضر والحمص ومرق متبل",
+      "price": 900
+    },
+    {
+      "id": 10,
+      "category": "traditional",
+      "categoryName": "أطباق تقليدية",
+      "name": "شخشوخة بسكرية وقسنطينية",
+      "desc": "رقائق عجين مفتتة مع مرق غني ولحم أو دجاج",
+      "price": 850
+    },
+    {
+      "id": 11,
+      "category": "traditional",
+      "categoryName": "أطباق تقليدية",
+      "name": "طاجين الزيتون",
+      "desc": "لحم أو دجاج مطهو بالزيتون الأخضر والجزر والفطر",
+      "price": 800
+    },
+    {
+      "id": 12,
+      "category": "traditional",
+      "categoryName": "أطباق تقليدية",
+      "name": "رشتة",
+      "desc": "معكرونة رفيعة مطهوة على البخار بمرق أبيض ودجاج",
+      "price": 800
+    },
+    {
+      "id": 13,
+      "category": "traditional",
+      "categoryName": "أطباق تقليدية",
+      "name": "شربة فريك وجاري",
+      "desc": "حساء تقليدي بالفريك أو الأرز مع اللحم والكزبرة",
+      "price": 400
+    },
+    {
+      "id": 14,
+      "category": "traditional",
+      "categoryName": "أطباق تقليدية",
+      "name": "دولمة خضر ولحم",
+      "desc": "فلفل أو كوسة أو بطاطا محشوة في مرق متبل",
+      "price": 750
+    },
+    {
+      "id": 15,
+      "category": "traditional",
+      "categoryName": "أطباق تقليدية",
+      "name": "محاجب",
+      "desc": "فطائر رقيقة محشوة بحشوة طماطم وبصل وفلفل حار",
+      "price": 150
+    },
+    {
+      "id": 16,
+      "category": "traditional",
+      "categoryName": "أطباق تقليدية",
+      "name": "مطلوع وخبز الدار",
+      "desc": "خبز تقليدي مخبوز على الطاجين أو الفرن",
+      "price": 80
+    },
+    {
+      "id": 17,
+      "category": "grills-plats",
+      "categoryName": "مشاوي وصحون",
+      "name": "صحن دجاج مشوي ومحمر",
+      "desc": "نصف أو ربع دجاج مع بطاطا مقلية وصلصة",
+      "price": 950
+    },
+    {
+      "id": 18,
+      "category": "grills-plats",
+      "categoryName": "مشاوي وصحون",
+      "name": "صحن شاورما وكباب",
+      "desc": "شرائح متبلة مع فريت، خبز، وصوص ثوم",
+      "price": 850
+    },
+    {
+      "id": 19,
+      "category": "grills-plats",
+      "categoryName": "مشاوي وصحون",
+      "name": "صحن كفتة ولحم مفروم",
+      "desc": "أصابع لحم مفروم مشوية مع أرز أو فريت",
+      "price": 1100
+    },
+    {
+      "id": 20,
+      "category": "grills-plats",
+      "categoryName": "مشاوي وصحون",
+      "name": "صحن سردين مقلي ومشوي",
+      "desc": "سردين متبل بالثوم والكمون مع ليمون وفريت",
+      "price": 750
+    },
+    {
+      "id": 21,
+      "category": "grills-plats",
+      "categoryName": "مشاوي وصحون",
+      "name": "صحن سكالوب بانيه",
+      "desc": "صدر دجاج مقرمش مع بطاطا مقلية وسلطة",
+      "price": 850
+    },
+    {
+      "id": 22,
+      "category": "fast-food",
+      "categoryName": "أكل سريع وساندويتش",
+      "name": "تاكوس دجاج",
+      "desc": "تورتيلا، دجاج متبل، فريت، وصوص جبن",
+      "price": 550
+    },
+    {
+      "id": 23,
+      "category": "fast-food",
+      "categoryName": "أكل سريع وساندويتش",
+      "name": "برغر كلاسيك",
+      "desc": "خبز بريوش، لحم مشوي، جبن، خس، وصوص",
+      "price": 450
+    },
+    {
+      "id": 24,
+      "category": "fast-food",
+      "categoryName": "أكل سريع وساندويتش",
+      "name": "ساندويتش شاورما وكباب",
+      "desc": "خبز محشو بلحم أو دجاج متبل، فريت، وصوص",
+      "price": 400
+    },
+    {
+      "id": 25,
+      "category": "fast-food",
+      "categoryName": "أكل سريع وساندويتش",
+      "name": "بانيني دجاج وتونة",
+      "desc": "خبز محمّص بحشوة دجاج أو تونة مع جبن",
+      "price": 380
+    },
+    {
+      "id": 26,
+      "category": "fast-food",
+      "categoryName": "أكل سريع وساندويتش",
+      "name": "فريكاسي بيض وتونة",
+      "desc": "ساندويتش سريع بالبيض، التونة، الزيتون، والهريسة",
+      "price": 250
+    },
+    {
+      "id": 27,
+      "category": "pizza-souffle",
+      "categoryName": "بيتزا وسوفلي",
+      "name": "بيتزا مارغريتا",
+      "desc": "صلصة طماطم، جبن، وأعشاب عطرية",
+      "price": 500
+    },
+    {
+      "id": 28,
+      "category": "pizza-souffle",
+      "categoryName": "بيتزا وسوفلي",
+      "name": "سوفلي جبن وتونة ودجاج",
+      "desc": "فطيرة مخبوزة بحشوة غنية وجبن ذائب",
+      "price": 450
+    },
+    {
+      "id": 29,
+      "category": "sides-salads",
+      "categoryName": "مقبلات وسلطات",
+      "name": "بوراك",
+      "desc": "مقرمش محشو بالبطاطا واللحم أو الجبن",
+      "price": 120
+    },
+    {
+      "id": 30,
+      "category": "sides-salads",
+      "categoryName": "مقبلات وسلطات",
+      "name": "سلطة متنوعة",
+      "desc": "خس، طماطم، خيار، بصل، زيتون، وذرة",
+      "price": 250
+    },
+    {
+      "id": 31,
+      "category": "sides-salads",
+      "categoryName": "مقبلات وسلطات",
+      "name": "حميس وفلفل مشوي",
+      "desc": "فلفل مشوي متبل بزيت الزيتون والثوم",
+      "price": 250
+    },
+    {
+      "id": 32,
+      "category": "sides-salads",
+      "categoryName": "مقبلات وسلطات",
+      "name": "بطاطا مقلية فريت",
+      "desc": "بطاطا مقلية مقرمشة",
+      "price": 200
+    },
+    {
+      "id": 33,
+      "category": "sides-salads",
+      "categoryName": "مقبلات وسلطات",
+      "name": "فريت أومليت",
+      "desc": "بطاطا مقلية ممزوجة بالبيض والتوابل",
+      "price": 300
+    },
+    {
+      "id": 34,
+      "category": "drinks-desserts",
+      "categoryName": "مشروبات وحلويات",
+      "name": "مشروب غازي 33cl",
+      "desc": "بارد",
+      "price": 100
+    },
+    {
+      "id": 35,
+      "category": "drinks-desserts",
+      "categoryName": "مشروبات وحلويات",
+      "name": "مشروب غازي 1L",
+      "desc": "قارورة عائلية باردة",
+      "price": 200
+    },
+    {
+      "id": 36,
+      "category": "drinks-desserts",
+      "categoryName": "مشروبات وحلويات",
+      "name": "عصير طبيعي",
+      "desc": "برتقال، ليمون، أو كوكتيل طازج",
+      "price": 250
+    },
+    {
+      "id": 37,
+      "category": "drinks-desserts",
+      "categoryName": "مشروبات وحلويات",
+      "name": "قهوة وشاي بالنعناع",
+      "desc": "مشروب ساخن",
+      "price": 100
+    },
+    {
+      "id": 38,
+      "category": "drinks-desserts",
+      "categoryName": "مشروبات وحلويات",
+      "name": "تحلية كؤوس",
+      "desc": "تحلية باردة متنوعة",
+      "price": 250
+    },
+    {
+      "id": 39,
+      "category": "regional-specialties",
+      "categoryName": "أطباق جهوية ومناسبات",
+      "name": "طاجين لحلو",
+      "desc": "فواكه مجففة ولحم مطهو في مرق حلو ومعطر بماء الزهر والقرفة",
+      "price": 1100
+    },
+    {
+      "id": 40,
+      "category": "regional-specialties",
+      "categoryName": "أطباق جهوية ومناسبات",
+      "name": "زفيطي",
+      "desc": "طبق تقليدي مهروس من الفلفل والكسرة والطماطم والزيت والتوابل",
+      "price": 450
+    },
+    {
+      "id": 41,
+      "category": "regional-specialties",
+      "categoryName": "أطباق جهوية ومناسبات",
+      "name": "عصبان",
+      "desc": "كرشة محشوة بالأرز والخضر والأعشاب ومطهوة في مرق متبل",
+      "price": 950
+    },
+    {
+      "id": 42,
+      "category": "regional-specialties",
+      "categoryName": "أطباق جهوية ومناسبات",
+      "name": "تريدة",
+      "desc": "عجين رقيق مقطع يُقدّم مع مرق أحمر بالدجاج أو اللحم والحمص",
+      "price": 850
+    },
+    {
+      "id": 43,
+      "category": "regional-specialties",
+      "categoryName": "أطباق جهوية ومناسبات",
+      "name": "عيش ومردود",
+      "desc": "حبوب خشنة مطهوة بالبخار في مرق متبل بالخضر واللحم",
+      "price": 750
+    },
+    {
+      "id": 44,
+      "category": "regional-specialties",
+      "categoryName": "أطباق جهوية ومناسبات",
+      "name": "مثوم",
+      "desc": "كرات لحم مفروم بالثوم والكمون في صلصة لوز وحمص",
+      "price": 1000
+    },
+    {
+      "id": 45,
+      "category": "desserts-pastries",
+      "categoryName": "حلويات ومعجنات تقليدية",
+      "name": "سفنج",
+      "desc": "عجين مقلي خفيف ومقرمش يُقدّم ساخناً مع السكر أو العسل",
+      "price": 100
+    },
+    {
+      "id": 46,
+      "category": "desserts-pastries",
+      "categoryName": "حلويات ومعجنات تقليدية",
+      "name": "رفيس وطمينة",
+      "desc": "تحلية تقليدية بالسميد المحمص والزبدة والعسل",
+      "price": 250
+    }
+  ],
+  "menu_url": "https://Belkacem413.github.io/Restaurant01/",
+  "announcements": [
+    "/ ther is no job available for your people/"
+  ],
+  "developer": "Belkacem314"
+}

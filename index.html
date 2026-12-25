@@ -5,25 +5,51 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Belkacem food | منيو وطلب أونلاين في عين الذهب المدية</title>
   <style>
-    body { margin: 0; font-family: system-ui, -apple-system, sans-serif; background: #121214; color: #f5f5f7; }
-    .container { max-width: 980px; margin: 0 auto; padding: 16px; }
-    header { text-align: center; padding: 18px 8px 10px; }
-    .meta { opacity: 0.85; font-size: 0.95rem; margin: 6px 0 12px; }
-    .actions { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-bottom: 14px; }
-    .actions a { text-decoration: none; padding: 10px 16px; border-radius: 10px; font-weight: 700; }
-    .wa-btn { background: #25d366; color: #0c140f; }
-    .map-btn { background: #27272c; color: #f8e096; border: 1px solid rgba(248,224,150,0.35); }
-    .shop-gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; margin: 12px 0 6px; }
+    :root { --bg:#121214; --card:#1b1b20; --gold:#f8e096; --wa:#25d366; --text:#f5f5f7; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text); padding-bottom: 92px; }
+    .container { max-width: 1020px; margin: 0 auto; padding: 14px; }
+    header { text-align: center; padding: 14px 8px 8px; }
+    header h1 { margin: 0 0 6px; font-size: 1.65rem; color: var(--gold); }
+    .tagline { margin: 0 0 12px; opacity: 0.85; }
+    .actions { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-bottom: 12px; }
+    .actions a, .actions button { text-decoration: none; padding: 10px 16px; border-radius: 10px; font-weight: 700; border: 0; cursor: pointer; font-size: 0.95rem; }
+    .order-btn { background: var(--wa); color: #0c140f; }
+    .map-btn { background: #27272c; color: var(--gold); border: 1px solid rgba(248,224,150,0.35) !important; }
+    .shop-gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; margin: 10px 0 8px; }
     .gallery-card { margin: 0; border-radius: 12px; overflow: hidden; background: #1d1d22; }
-    .gallery-card img { width: 100%; height: 210px; object-fit: cover; display: block; }
-    .menu-section { margin-top: 24px; }
-    .dish-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 12px; }
-    .dish-card { background: #1b1b20; border-radius: 12px; overflow: hidden; border: 1px solid rgba(255,255,255,0.08); }
-    .dish-card img { width: 100%; height: 150px; object-fit: cover; display: block; }
-    .dish-body { padding: 12px; }
-    .dish-body h3 { margin: 0 0 6px; font-size: 1.05rem; }
-    .dish-body p { margin: 0 0 10px; opacity: 0.8; font-size: 0.9rem; }
-    .price { color: #f8e096; font-weight: 700; }
+    .gallery-card img { width: 100%; height: 200px; object-fit: cover; display: block; }
+    .shop-badge-bar { display: flex; align-items: center; gap: 10px; background: #19191e; border: 1px solid rgba(248,224,150,0.22); border-radius: 12px; padding: 8px 12px; margin: 8px 0; }
+    .shop-mini-icon { width: 42px; height: 42px; border-radius: 10px; object-fit: cover; border: 1px solid rgba(248,224,150,0.4); }
+    .shop-mini-fallback { width: 42px; height: 42px; border-radius: 10px; display: grid; place-items: center; background: #27272c; font-size: 1.2rem; }
+    .shop-badge-text { display: flex; flex-direction: column; }
+    .shop-badge-text strong { color: var(--gold); font-size: 0.98rem; }
+    .shop-badge-text span { font-size: 0.82rem; opacity: 0.8; }
+    .shop-ticker-wrap { width: 100%; overflow: hidden; background: linear-gradient(90deg, rgba(24,24,28,0.96), rgba(46,37,18,0.96), rgba(24,24,28,0.96)); border-top: 1px solid rgba(248,224,150,0.3); border-bottom: 1px solid rgba(248,224,150,0.3); padding: 9px 0; margin: 8px 0 14px; pointer-events: none; user-select: none; -webkit-user-select: none; touch-action: none; }
+    .shop-ticker-track { display: flex; width: max-content; will-change: transform; animation: shopTickerScroll 24s linear infinite !important; pointer-events: none; }
+    .shop-ticker-wrap:hover .shop-ticker-track, .shop-ticker-wrap:active .shop-ticker-track, .shop-ticker-wrap:focus-within .shop-ticker-track { animation-play-state: running !important; }
+    .shop-ticker-wrap .ticker-item { white-space: nowrap; color: var(--gold); font-size: 0.92rem; font-weight: 700; padding: 0 26px; pointer-events: none; }
+    .shop-ticker-wrap .ticker-item::after { content: "•"; margin-right: 26px; color: rgba(248,224,150,0.65); }
+    @keyframes shopTickerScroll { 0% { transform: translate3d(0,0,0); } 100% { transform: translate3d(-50%,0,0); } }
+    .category-tabs { display: flex; gap: 8px; overflow-x: auto; padding: 6px 2px 12px; }
+    .cat-tab { flex: 0 0 auto; background: #1e1e24; color: var(--text); border: 1px solid rgba(255,255,255,0.12); border-radius: 999px; padding: 8px 14px; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; }
+    .cat-tab.active { background: var(--gold); color: #16140c; border-color: var(--gold); }
+    .tab-count { background: rgba(0,0,0,0.2); padding: 1px 7px; border-radius: 999px; font-size: 0.78rem; }
+    .menu-section { margin-top: 16px; }
+    .menu-section.hidden { display: none; }
+    .menu-section h2 { margin: 0 0 10px; font-size: 1.2rem; border-right: 4px solid var(--gold); padding-right: 10px; }
+    .dish-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 12px; }
+    .dish-card { background: var(--card); border-radius: 12px; overflow: hidden; border: 1px solid rgba(255,255,255,0.08); display: flex; flex-direction: column; }
+    .dish-card img { width: 100%; height: 155px; object-fit: cover; display: block; }
+    .dish-body { padding: 12px; display: flex; flex-direction: column; flex: 1; }
+    .dish-body h3 { margin: 0 0 5px; font-size: 1.03rem; }
+    .dish-body p { margin: 0 0 10px; opacity: 0.8; font-size: 0.88rem; }
+    .dish-foot { margin-top: auto; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .price { color: var(--gold); font-weight: 700; }
+    .add-btn { background: #2b2b34; color: #fff; border: 1px solid rgba(248,224,150,0.35); border-radius: 8px; padding: 6px 10px; font-weight: 700; cursor: pointer; }
+    .cart-bar { position: fixed; left: 12px; right: 12px; bottom: 12px; background: #19191f; border: 1px solid rgba(248,224,150,0.45); border-radius: 14px; padding: 10px 14px; display: flex; align-items: center; justify-content: space-between; gap: 10px; z-index: 999; box-shadow: 0 8px 24px rgba(0,0,0,0.45); }
+    .cart-bar button { background: var(--wa); color: #0c140f; border: 0; border-radius: 10px; padding: 9px 14px; font-weight: 800; cursor: pointer; }
+    footer { text-align: center; margin: 28px 0 10px; padding-top: 14px; border-top: 1px solid rgba(255,255,255,0.1); font-size: 0.88rem; opacity: 0.85; }
   </style>
 <!-- SEO_META_START -->
 <meta name="description" content="Belkacem food في عين الذهب المدية — the best food in the neighborhod. تصفح المنيو واطلب مباشرة عبر واتساب.">
@@ -50,85 +76,119 @@
   <div class="container">
     <header>
       <h1>Belkacem food</h1>
-      <div class="meta">عين الذهب المدية • 9:00/23:00</div>
-      <p>the best food in the neighborhod</p>
-      <div class="actions"><a class="wa-btn" href="https://wa.me/213791097540" target="_blank" rel="noopener">طلب عبر واتساب</a><a class="map-btn" href="https://www.google.com/maps/search/?api=1&amp;query=Belkacem+food+%D8%B9%D9%8A%D9%86+%D8%A7%D9%84%D8%B0%D9%87%D8%A8+%D8%A7%D9%84%D9%85%D8%AF%D9%8A%D8%A9" target="_blank" rel="noopener">الموقع على الخريطة</a></div>
+      <p class="tagline">the best food in the neighborhod</p>
+      <div class="actions">
+        <button type="button" class="order-btn" onclick="sendOrderWhatsApp()">طلب الأطباق عبر واتساب</button>
+        <a class="map-btn" href="https://www.google.com/maps/search/?api=1&amp;query=Belkacem+food+%D8%B9%D9%8A%D9%86+%D8%A7%D9%84%D8%B0%D9%87%D8%A8+%D8%A7%D9%84%D9%85%D8%AF%D9%8A%D8%A9" target="_blank" rel="noopener">الموقع على الخريطة</a>
+      </div>
     </header>
-
-    <section id="shop-media-section">
-      <div id="shop-gallery" class="shop-gallery" data-gallery="1">
-<figure class="gallery-card"><img src="assets/owner-team.jpg" alt="صورة المطعم 1" loading="lazy"></figure>
+    <section id="shop-media-section"><div class="shop-badge-bar"><img class="shop-mini-icon" src="./assets/owner-team.jpg" alt="Belkacem food" onerror="this.style.display='none'"><div class="shop-badge-text"><strong>Belkacem food</strong><span>عين الذهب المدية • 9:00/23:00</span></div></div><!-- TICKER_BANNER_START -->
+<div class="shop-ticker-wrap" aria-hidden="true" data-ticker-lock="1">
+  <div class="shop-ticker-track"><span class="ticker-item">/ ther is no job available for your people/</span><span class="ticker-item">/ ther is no job available for your people/</span><span class="ticker-item">/ ther is no job available for your people/</span><span class="ticker-item">/ ther is no job available for your people/</span><span class="ticker-item">/ ther is no job available for your people/</span><span class="ticker-item">/ ther is no job available for your people/</span></div>
 </div>
-      
-    </section>
-
-    <main id="menu-catalog">
-      <section class="menu-section" data-cat="regional-specialties"><h2>أطباق جهوية ومناسبات</h2><div class="dish-grid">
-<article class="dish-card"><div class="dish-body"><h3>طاجين لحلو</h3><p>فواكه مجففة ولحم مطهو في مرق حلو ومعطر بماء الزهر والقرفة</p><span class="price">1100 د.ج</span></div></article>
-<article class="dish-card"><div class="dish-body"><h3>زفيطي</h3><p>طبق تقليدي مهروس من الفلفل والكسرة والطماطم والزيت والتوابل</p><span class="price">450 د.ج</span></div></article>
-<article class="dish-card"><div class="dish-body"><h3>عصبان</h3><p>كرشة محشوة بالأرز والخضر والأعشاب ومطهوة في مرق متبل</p><span class="price">950 د.ج</span></div></article>
-<article class="dish-card"><div class="dish-body"><h3>تريدة</h3><p>عجين رقيق مقطع يُقدّم مع مرق أحمر بالدجاج أو اللحم والحمص</p><span class="price">850 د.ج</span></div></article>
-<article class="dish-card"><div class="dish-body"><h3>عيش ومردود</h3><p>حبوب خشنة مطهوة بالبخار في مرق متبل بالخضر واللحم</p><span class="price">750 د.ج</span></div></article>
-<article class="dish-card"><div class="dish-body"><h3>مثوم</h3><p>كرات لحم مفروم بالثوم والكمون في صلصة لوز وحمص</p><span class="price">1000 د.ج</span></div></article>
+<!-- TICKER_BANNER_END --></section>
+    <div class="category-tabs" role="tablist" aria-label="أقسام القائمة"><button type="button" class="cat-tab active" data-cat="all" role="tab" aria-selected="true">الكل <span class="tab-count">46</span></button><button type="button" class="cat-tab" data-cat="regional-specialties" role="tab" aria-selected="false">أطباق جهوية ومناسبات <span class="tab-count">6</span></button><button type="button" class="cat-tab" data-cat="traditional" role="tab" aria-selected="false">أطباق تقليدية <span class="tab-count">8</span></button><button type="button" class="cat-tab" data-cat="grills-plats" role="tab" aria-selected="false">مشاوي وصحون <span class="tab-count">5</span></button><button type="button" class="cat-tab" data-cat="sides-salads" role="tab" aria-selected="false">مقبلات وسلطات <span class="tab-count">5</span></button><button type="button" class="cat-tab" data-cat="pizza-souffle" role="tab" aria-selected="false">بيتزا وسوفلي <span class="tab-count">2</span></button><button type="button" class="cat-tab" data-cat="drinks-desserts" role="tab" aria-selected="false">مشروبات وحلويات <span class="tab-count">5</span></button><button type="button" class="cat-tab" data-cat="legumes" role="tab" aria-selected="false">بقوليات وأطباق شعبية <span class="tab-count">8</span></button><button type="button" class="cat-tab" data-cat="fast-food" role="tab" aria-selected="false">أكل سريع وساندويتش <span class="tab-count">5</span></button><button type="button" class="cat-tab" data-cat="desserts-pastries" role="tab" aria-selected="false">حلويات ومعجنات تقليدية <span class="tab-count">2</span></button></div>
+    <main id="menu-catalog"><section class="menu-section" data-cat="regional-specialties"><h2>أطباق جهوية ومناسبات</h2><div class="dish-grid">
+<article class="dish-card" data-id="regional-specialties_0_طاجين لحلو" data-name="طاجين لحلو" data-price="1100"><div class="dish-body"><h3>طاجين لحلو</h3><p>فواكه مجففة ولحم مطهو في مرق حلو ومعطر بماء الزهر والقرفة</p><div class="dish-foot"><span class="price">1100 د.ج</span><button type="button" class="add-btn" onclick="addToOrder(this)">+ أضف للطلب</button></div></div></article>
+<article class="dish-card" data-id="regional-specialties_1_زفيطي" data-name="زفيطي" data-price="450"><div class="dish-body"><h3>زفيطي</h3><p>طبق تقليدي مهروس من الفلفل والكسرة والطماطم والزيت والتوابل</p><div class="dish-foot"><span class="price">450 د.ج</span><button type="button" class="add-btn" onclick="addToOrder(this)">+ أضف للطلب</button></div></div></article>
+<article class="dish-card" data-id="regional-specialties_2_عصبان" data-name="عصبان" data-price="950"><div class="dish-body"><h3>عصبان</h3><p>كرشة محشوة بالأرز والخضر والأعشاب ومطهوة في مرق متبل</p><div class="dish-foot"><span class="price">950 د.ج</span><button type="button" class="add-btn" onclick="addToOrder(this)">+ أضف للطلب</button></div></div></article>
+<article class="dish-card" data-id="regional-specialties_3_تريدة" data-name="تريدة" data-price="850"><div class="dish-body"><h3>تريدة</h3><p>عجين رقيق مقطع يُقدّم مع مرق أحمر بالدجاج أو اللحم والحمص</p><div class="dish-foot"><span class="price">850 د.ج</span><button type="button" class="add-btn" onclick="addToOrder(this)">+ أضف للطلب</button></div></div></article>
+<article class="dish-card" data-id="regional-specialties_4_عيش ومردود" data-name="عيش ومردود" data-price="750"><div class="dish-body"><h3>عيش ومردود</h3><p>حبوب خشنة مطهوة بالبخار في مرق متبل بالخضر واللحم</p><div class="dish-foot"><span class="price">750 د.ج</span><button type="button" class="add-btn" onclick="addToOrder(this)">+ أضف للطلب</button></div></div></article>
+<article class="dish-card" data-id="regional-specialties_5_مثوم" data-name="مثوم" data-price="1000"><div class="dish-body"><h3>مثوم</h3><p>كرات لحم مفروم بالثوم والكمون في صلصة لوز وحمص</p><div class="dish-foot"><span class="price">1000 د.ج</span><button type="button" class="add-btn" onclick="addToOrder(this)">+ أضف للطلب</button></div></div></article>
 </div></section>
 <section class="menu-section" data-cat="traditional"><h2>أطباق تقليدية</h2><div class="dish-grid">
-<article class="dish-card"><div class="dish-body"><h3>كسكس باللحم</h3><p>كسكس تقليدي بالخضر والحمص ومرق متبل</p><span class="price">900 د.ج</span></div></article>
-<article class="dish-card"><div class="dish-body"><h3>شخشوخة بسكرية وقسنطينية</h3><p>رقائق عجين مفتتة مع مرق غني ولحم أو دجاج</p><span class="price">850 د.ج</span></div></article>
-<article class="dish-card"><div class="dish-body"><h3>طاجين الزيتون</h3><p>لحم أو دجاج مطهو بالزيتون الأخضر والجزر والفطر</p><span class="price">800 د.ج</span></div></article>
-<article class="dish-card"><div class="dish-body"><h3>رشتة</h3><p>معكرونة رفيعة مطهوة على البخار بمرق أبيض ودجاج</p><span class="price">800 د.ج</span></div></article>
-<article class="dish-card"><div class="dish-body"><h3>شربة فريك وجاري</h3><p>حساء تقليدي بالفريك أو الأرز مع اللحم والكزبرة</p><span class="price">400 د.ج</span></div></article>
-<article class="dish-card"><div class="dish-body"><h3>دولمة خضر ولحم</h3><p>فلفل أو كوسة أو بطاطا محشوة في مرق متبل</p><span class="price">750 د.ج</span></div></article>
-<article class="dish-card"><div class="dish-body"><h3>محاجب</h3><p>فطائر رقيقة محشوة بحشوة طماطم وبصل وفلفل حار</p><span class="price">150 د.ج</span></div></article>
-<article class="dish-card"><div class="dish-body"><h3>مطلوع وخبز الدار</h3><p>خبز تقليدي مخبوز على الطاجين أو الفرن</p><span class="price">80 د.ج</span></div></article>
+<article class="dish-card" data-id="traditional_0_كسكس باللحم" data-name="كسكس باللحم" data-price="900"><div class="dish-body"><h3>كسكس باللحم</h3><p>كسكس تقليدي بالخضر والحمص ومرق متبل</p><div class="dish-foot"><span class="price">900 د.ج</span><button type="button" class="add-btn" onclick="addToOrder(this)">+ أضف للطلب</button></div></div></article>
+<article class="dish-card" data-id="traditional_1_شخشوخة بسكرية وقسنطينية" data-name="شخشوخة بسكرية وقسنطينية" data-price="850"><div class="dish-body"><h3>شخشوخة بسكرية وقسنطينية</h3><p>رقائق عجين مفتتة مع مرق غني ولحم أو دجاج</p><div class="dish-foot"><span class="price">850 د.ج</span><button type="button" class="add-btn" onclick="addToOrder(this)">+ أضف للطلب</button></div></div></article>
+<article class="dish-card" data-id="traditional_2_طاجين الزيتون" data-name="طاجين الزيتون" data-price="800"><div class="dish-body"><h3>طاجين الزيتون</h3><p>لحم أو دجاج مطهو بالزيتون الأخضر والجزر والفطر</p><div class="dish-foot"><span class="price">800 د.ج</span><button type="button" class="add-btn" onclick="addToOrder(this)">+ أضف للطلب</button></div></div></article>
+<article class="dish-card" data-id="traditional_3_رشتة" data-name="رشتة" data-price="800"><div class="dish-body"><h3>رشتة</h3><p>معكرونة رفيعة مطهوة على البخار بمرق أبيض ودجاج</p><div class="dish-foot"><span class="price">800 د.ج</span><button type="button" class="add-btn" onclick="addToOrder(this)">+ أضف للطلب</button></div></div></article>
+<article class="dish-card" data-id="traditional_4_شربة فريك وجاري" data-name="شربة فريك وجاري" data-price="400"><div class="dish-body"><h3>شربة فريك وجاري</h3><p>حساء تقليدي بالفريك أو الأرز مع اللحم والكزبرة</p><div class="dish-foot"><span class="price">400 د.ج</span><button type="button" class="add-btn" onclick="addToOrder(this)">+ أضف للطلب</button></div></div></article>
+<article class="dish-card" data-id="traditional_5_دولمة خضر ولحم" data-name="دولمة خضر ولحم" data-price="750"><div class="dish-body"><h3>دولمة خضر ولحم</h3><p>فلفل أو كوسة أو بطاطا محشوة في مرق متبل</p><div class="dish-foot"><span class="price">750 د.ج</span><button type="button" class="add-btn" onclick="addToOrder(this)">+ أضف للطلب</button></div></div></article>
+<article class="dish-card" data-id="traditional_6_محاجب" data-name="محاجب" data-price="150"><div class="dish-body"><h3>محاجب</h3><p>فطائر رقيقة محشوة بحشوة طماطم وبصل وفلفل حار</p><div class="dish-foot"><span class="price">150 د.ج</span><button type="button" class="add-btn" onclick="addToOrder(this)">+ أضف للطلب</button></div></div></article>
+<article class="dish-card" data-id="traditional_7_مطلوع وخبز الدار" data-name="مطلوع وخبز الدار" data-price="80"><div class="dish-body"><h3>مطلوع وخبز الدار</h3><p>خبز تقليدي مخبوز على الطاجين أو الفرن</p><div class="dish-foot"><span class="price">80 د.ج</span><button type="button" class="add-btn" onclick="addToOrder(this)">+ أضف للطلب</button></div></div></article>
 </div></section>
 <section class="menu-section" data-cat="grills-plats"><h2>مشاوي وصحون</h2><div class="dish-grid">
-<article class="dish-card"><div class="dish-body"><h3>صحن دجاج مشوي ومحمر</h3><p>نصف أو ربع دجاج مع بطاطا مقلية وصلصة</p><span class="price">950 د.ج</span></div></article>
-<article class="dish-card"><div class="dish-body"><h3>صحن شاورما وكباب</h3><p>شرائح متبلة مع فريت، خبز، وصوص ثوم</p><span class="price">850 د.ج</span></div></article>
-<article class="dish-card"><div class="dish-body"><h3>صحن كفتة ولحم مفروم</h3><p>أصابع لحم مفروم مشوية مع أرز أو فريت</p><span class="price">1100 د.ج</span></div></article>
-<article class="dish-card"><div class="dish-body"><h3>صحن سردين مقلي ومشوي</h3><p>سردين متبل بالثوم والكمون مع ليمون وفريت</p><span class="price">750 د.ج</span></div></article>
-<article class="dish-card"><div class="dish-body"><h3>صحن سكالوب بانيه</h3><p>صدر دجاج مقرمش مع بطاطا مقلية وسلطة</p><span class="price">850 د.ج</span></div></article>
+<article class="dish-card" data-id="grills-plats_0_صحن دجاج مشوي ومحمر" data-name="صحن دجاج مشوي ومحمر" data-price="950"><div class="dish-body"><h3>صحن دجاج مشوي ومحمر</h3><p>نصف أو ربع دجاج مع بطاطا مقلية وصلصة</p><div class="dish-foot"><span class="price">950 د.ج</span><button type="button" class="add-btn" onclick="addToOrder(this)">+ أضف للطلب</button></div></div></article>
+<article class="dish-card" data-id="grills-plats_1_صحن شاورما وكباب" data-name="صحن شاورما وكباب" data-price="850"><div class="dish-body"><h3>صحن شاورما وكباب</h3><p>شرائح متبلة مع فريت، خبز، وصوص ثوم</p><div class="dish-foot"><span class="price">850 د.ج</span><button type="button" class="add-btn" onclick="addToOrder(this)">+ أضف للطلب</button></div></div></article>
+<article class="dish-card" data-id="grills-plats_2_صحن كفتة ولحم مفروم" data-name="صحن كفتة ولحم مفروم" data-price="1100"><div class="dish-body"><h3>صحن كفتة ولحم مفروم</h3><p>أصابع لحم مفروم مشوية مع أرز أو فريت</p><div class="dish-foot"><span class="price">1100 د.ج</span><button type="button" class="add-btn" onclick="addToOrder(this)">+ أضف للطلب</button></div></div></article>
+<article class="dish-card" data-id="grills-plats_3_صحن سردين مقلي ومشوي" data-name="صحن سردين مقلي ومشوي" data-price="750"><div class="dish-body"><h3>صحن سردين مقلي ومشوي</h3><p>سردين متبل بالثوم والكمون مع ليمون وفريت</p><div class="dish-foot"><span class="price">750 د.ج</span><button type="button" class="add-btn" onclick="addToOrder(this)">+ أضف للطلب</button></div></div></article>
+<article class="dish-card" data-id="grills-plats_4_صحن سكالوب بانيه" data-name="صحن سكالوب بانيه" data-price="850"><div class="dish-body"><h3>صحن سكالوب بانيه</h3><p>صدر دجاج مقرمش مع بطاطا مقلية وسلطة</p><div class="dish-foot"><span class="price">850 د.ج</span><button type="button" class="add-btn" onclick="addToOrder(this)">+ أضف للطلب</button></div></div></article>
 </div></section>
 <section class="menu-section" data-cat="sides-salads"><h2>مقبلات وسلطات</h2><div class="dish-grid">
-<article class="dish-card"><div class="dish-body"><h3>بوراك</h3><p>مقرمش محشو بالبطاطا واللحم أو الجبن</p><span class="price">120 د.ج</span></div></article>
-<article class="dish-card"><div class="dish-body"><h3>سلطة متنوعة</h3><p>خس، طماطم، خيار، بصل، زيتون، وذرة</p><span class="price">250 د.ج</span></div></article>
-<article class="dish-card"><div class="dish-body"><h3>حميس وفلفل مشوي</h3><p>فلفل مشوي متبل بزيت الزيتون والثوم</p><span class="price">250 د.ج</span></div></article>
-<article class="dish-card"><div class="dish-body"><h3>بطاطا مقلية فريت</h3><p>بطاطا مقلية مقرمشة</p><span class="price">200 د.ج</span></div></article>
-<article class="dish-card"><div class="dish-body"><h3>فريت أومليت</h3><p>بطاطا مقلية ممزوجة بالبيض والتوابل</p><span class="price">300 د.ج</span></div></article>
+<article class="dish-card" data-id="sides-salads_0_بوراك" data-name="بوراك" data-price="120"><div class="dish-body"><h3>بوراك</h3><p>مقرمش محشو بالبطاطا واللحم أو الجبن</p><div class="dish-foot"><span class="price">120 د.ج</span><button type="button" class="add-btn" onclick="addToOrder(this)">+ أضف للطلب</button></div></div></article>
+<article class="dish-card" data-id="sides-salads_1_سلطة متنوعة" data-name="سلطة متنوعة" data-price="250"><div class="dish-body"><h3>سلطة متنوعة</h3><p>خس، طماطم، خيار، بصل، زيتون، وذرة</p><div class="dish-foot"><span class="price">250 د.ج</span><button type="button" class="add-btn" onclick="addToOrder(this)">+ أضف للطلب</button></div></div></article>
+<article class="dish-card" data-id="sides-salads_2_حميس وفلفل مشوي" data-name="حميس وفلفل مشوي" data-price="250"><div class="dish-body"><h3>حميس وفلفل مشوي</h3><p>فلفل مشوي متبل بزيت الزيتون والثوم</p><div class="dish-foot"><span class="price">250 د.ج</span><button type="button" class="add-btn" onclick="addToOrder(this)">+ أضف للطلب</button></div></div></article>
+<article class="dish-card" data-id="sides-salads_3_بطاطا مقلية فريت" data-name="بطاطا مقلية فريت" data-price="200"><div class="dish-body"><h3>بطاطا مقلية فريت</h3><p>بطاطا مقلية مقرمشة</p><div class="dish-foot"><span class="price">200 د.ج</span><button type="button" class="add-btn" onclick="addToOrder(this)">+ أضف للطلب</button></div></div></article>
+<article class="dish-card" data-id="sides-salads_4_فريت أومليت" data-name="فريت أومليت" data-price="300"><div class="dish-body"><h3>فريت أومليت</h3><p>بطاطا مقلية ممزوجة بالبيض والتوابل</p><div class="dish-foot"><span class="price">300 د.ج</span><button type="button" class="add-btn" onclick="addToOrder(this)">+ أضف للطلب</button></div></div></article>
 </div></section>
 <section class="menu-section" data-cat="pizza-souffle"><h2>بيتزا وسوفلي</h2><div class="dish-grid">
-<article class="dish-card"><div class="dish-body"><h3>بيتزا مارغريتا</h3><p>صلصة طماطم، جبن، وأعشاب عطرية</p><span class="price">500 د.ج</span></div></article>
-<article class="dish-card"><div class="dish-body"><h3>سوفلي جبن وتونة ودجاج</h3><p>فطيرة مخبوزة بحشوة غنية وجبن ذائب</p><span class="price">450 د.ج</span></div></article>
+<article class="dish-card" data-id="pizza-souffle_0_بيتزا مارغريتا" data-name="بيتزا مارغريتا" data-price="500"><div class="dish-body"><h3>بيتزا مارغريتا</h3><p>صلصة طماطم، جبن، وأعشاب عطرية</p><div class="dish-foot"><span class="price">500 د.ج</span><button type="button" class="add-btn" onclick="addToOrder(this)">+ أضف للطلب</button></div></div></article>
+<article class="dish-card" data-id="pizza-souffle_1_سوفلي جبن وتونة ودجاج" data-name="سوفلي جبن وتونة ودجاج" data-price="450"><div class="dish-body"><h3>سوفلي جبن وتونة ودجاج</h3><p>فطيرة مخبوزة بحشوة غنية وجبن ذائب</p><div class="dish-foot"><span class="price">450 د.ج</span><button type="button" class="add-btn" onclick="addToOrder(this)">+ أضف للطلب</button></div></div></article>
 </div></section>
 <section class="menu-section" data-cat="drinks-desserts"><h2>مشروبات وحلويات</h2><div class="dish-grid">
-<article class="dish-card"><div class="dish-body"><h3>مشروب غازي 33cl</h3><p>بارد</p><span class="price">100 د.ج</span></div></article>
-<article class="dish-card"><div class="dish-body"><h3>مشروب غازي 1L</h3><p>قارورة عائلية باردة</p><span class="price">200 د.ج</span></div></article>
-<article class="dish-card"><div class="dish-body"><h3>عصير طبيعي</h3><p>برتقال، ليمون، أو كوكتيل طازج</p><span class="price">250 د.ج</span></div></article>
-<article class="dish-card"><div class="dish-body"><h3>قهوة وشاي بالنعناع</h3><p>مشروب ساخن</p><span class="price">100 د.ج</span></div></article>
-<article class="dish-card"><div class="dish-body"><h3>تحلية كؤوس</h3><p>تحلية باردة متنوعة</p><span class="price">250 د.ج</span></div></article>
+<article class="dish-card" data-id="drinks-desserts_0_مشروب غازي 33cl" data-name="مشروب غازي 33cl" data-price="100"><div class="dish-body"><h3>مشروب غازي 33cl</h3><p>بارد</p><div class="dish-foot"><span class="price">100 د.ج</span><button type="button" class="add-btn" onclick="addToOrder(this)">+ أضف للطلب</button></div></div></article>
+<article class="dish-card" data-id="drinks-desserts_1_مشروب غازي 1L" data-name="مشروب غازي 1L" data-price="200"><div class="dish-body"><h3>مشروب غازي 1L</h3><p>قارورة عائلية باردة</p><div class="dish-foot"><span class="price">200 د.ج</span><button type="button" class="add-btn" onclick="addToOrder(this)">+ أضف للطلب</button></div></div></article>
+<article class="dish-card" data-id="drinks-desserts_2_عصير طبيعي" data-name="عصير طبيعي" data-price="250"><div class="dish-body"><h3>عصير طبيعي</h3><p>برتقال، ليمون، أو كوكتيل طازج</p><div class="dish-foot"><span class="price">250 د.ج</span><button type="button" class="add-btn" onclick="addToOrder(this)">+ أضف للطلب</button></div></div></article>
+<article class="dish-card" data-id="drinks-desserts_3_قهوة وشاي بالنعناع" data-name="قهوة وشاي بالنعناع" data-price="100"><div class="dish-body"><h3>قهوة وشاي بالنعناع</h3><p>مشروب ساخن</p><div class="dish-foot"><span class="price">100 د.ج</span><button type="button" class="add-btn" onclick="addToOrder(this)">+ أضف للطلب</button></div></div></article>
+<article class="dish-card" data-id="drinks-desserts_4_تحلية كؤوس" data-name="تحلية كؤوس" data-price="250"><div class="dish-body"><h3>تحلية كؤوس</h3><p>تحلية باردة متنوعة</p><div class="dish-foot"><span class="price">250 د.ج</span><button type="button" class="add-btn" onclick="addToOrder(this)">+ أضف للطلب</button></div></div></article>
 </div></section>
 <section class="menu-section" data-cat="legumes"><h2>بقوليات وأطباق شعبية</h2><div class="dish-grid">
-<article class="dish-card"><div class="dish-body"><h3>لوبيا باللحم والكرعين</h3><p>فاصوليا بيضاء مطهوة بمرق أحمر متبل مع لحم أو كرعين</p><span class="price">450 د.ج</span></div></article>
-<article class="dish-card"><div class="dish-body"><h3>عدس بالخضر واللحم</h3><p>عدس مطهو مع جزر، بطاطا، ثوم، وكمون</p><span class="price">350 د.ج</span></div></article>
-<article class="dish-card"><div class="dish-body"><h3>حمص بالكمون ودوبارة</h3><p>حمص مطهو متبل بالكمون، زيت الزيتون، والهريسة</p><span class="price">300 د.ج</span></div></article>
-<article class="dish-card"><div class="dish-body"><h3>كرنتيكا</h3><p>فطيرة دقيق الحمص المخبوزة بالكمون والهريسة</p><span class="price">100 د.ج</span></div></article>
-<article class="dish-card"><div class="dish-body"><h3>فول مدمس بالكمون</h3><p>فول مطهو بزيت الزيتون، الكمون، والليمون</p><span class="price">250 د.ج</span></div></article>
-<article class="dish-card"><div class="dish-body"><h3>جلبانة بالقرنون واللحم</h3><p>بازلاء مطهوة بمرق خفيف مع لحم أو قلوب خرشوف</p><span class="price">600 د.ج</span></div></article>
-<article class="dish-card"><div class="dish-body"><h3>لوبيا ماشطو</h3><p>فاصوليا خضراء مطهوة بالثوم والطماطم أو البيض</p><span class="price">350 د.ج</span></div></article>
-<article class="dish-card"><div class="dish-body"><h3>مرقة بطاطا بالحمص</h3><p>مرق أبيض بالزعفران والحمص مع بطاطا ودجاج</p><span class="price">550 د.ج</span></div></article>
+<article class="dish-card" data-id="legumes_0_لوبيا باللحم والكرعين" data-name="لوبيا باللحم والكرعين" data-price="450"><div class="dish-body"><h3>لوبيا باللحم والكرعين</h3><p>فاصوليا بيضاء مطهوة بمرق أحمر متبل مع لحم أو كرعين</p><div class="dish-foot"><span class="price">450 د.ج</span><button type="button" class="add-btn" onclick="addToOrder(this)">+ أضف للطلب</button></div></div></article>
+<article class="dish-card" data-id="legumes_1_عدس بالخضر واللحم" data-name="عدس بالخضر واللحم" data-price="350"><div class="dish-body"><h3>عدس بالخضر واللحم</h3><p>عدس مطهو مع جزر، بطاطا، ثوم، وكمون</p><div class="dish-foot"><span class="price">350 د.ج</span><button type="button" class="add-btn" onclick="addToOrder(this)">+ أضف للطلب</button></div></div></article>
+<article class="dish-card" data-id="legumes_2_حمص بالكمون ودوبارة" data-name="حمص بالكمون ودوبارة" data-price="300"><div class="dish-body"><h3>حمص بالكمون ودوبارة</h3><p>حمص مطهو متبل بالكمون، زيت الزيتون، والهريسة</p><div class="dish-foot"><span class="price">300 د.ج</span><button type="button" class="add-btn" onclick="addToOrder(this)">+ أضف للطلب</button></div></div></article>
+<article class="dish-card" data-id="legumes_3_كرنتيكا" data-name="كرنتيكا" data-price="100"><div class="dish-body"><h3>كرنتيكا</h3><p>فطيرة دقيق الحمص المخبوزة بالكمون والهريسة</p><div class="dish-foot"><span class="price">100 د.ج</span><button type="button" class="add-btn" onclick="addToOrder(this)">+ أضف للطلب</button></div></div></article>
+<article class="dish-card" data-id="legumes_4_فول مدمس بالكمون" data-name="فول مدمس بالكمون" data-price="250"><div class="dish-body"><h3>فول مدمس بالكمون</h3><p>فول مطهو بزيت الزيتون، الكمون، والليمون</p><div class="dish-foot"><span class="price">250 د.ج</span><button type="button" class="add-btn" onclick="addToOrder(this)">+ أضف للطلب</button></div></div></article>
+<article class="dish-card" data-id="legumes_5_جلبانة بالقرنون واللحم" data-name="جلبانة بالقرنون واللحم" data-price="600"><div class="dish-body"><h3>جلبانة بالقرنون واللحم</h3><p>بازلاء مطهوة بمرق خفيف مع لحم أو قلوب خرشوف</p><div class="dish-foot"><span class="price">600 د.ج</span><button type="button" class="add-btn" onclick="addToOrder(this)">+ أضف للطلب</button></div></div></article>
+<article class="dish-card" data-id="legumes_6_لوبيا ماشطو" data-name="لوبيا ماشطو" data-price="350"><div class="dish-body"><h3>لوبيا ماشطو</h3><p>فاصوليا خضراء مطهوة بالثوم والطماطم أو البيض</p><div class="dish-foot"><span class="price">350 د.ج</span><button type="button" class="add-btn" onclick="addToOrder(this)">+ أضف للطلب</button></div></div></article>
+<article class="dish-card" data-id="legumes_7_مرقة بطاطا بالحمص" data-name="مرقة بطاطا بالحمص" data-price="550"><div class="dish-body"><h3>مرقة بطاطا بالحمص</h3><p>مرق أبيض بالزعفران والحمص مع بطاطا ودجاج</p><div class="dish-foot"><span class="price">550 د.ج</span><button type="button" class="add-btn" onclick="addToOrder(this)">+ أضف للطلب</button></div></div></article>
 </div></section>
 <section class="menu-section" data-cat="fast-food"><h2>أكل سريع وساندويتش</h2><div class="dish-grid">
-<article class="dish-card"><div class="dish-body"><h3>تاكوس دجاج</h3><p>تورتيلا، دجاج متبل، فريت، وصوص جبن</p><span class="price">550 د.ج</span></div></article>
-<article class="dish-card"><div class="dish-body"><h3>برغر كلاسيك</h3><p>خبز بريوش، لحم مشوي، جبن، خس، وصوص</p><span class="price">450 د.ج</span></div></article>
-<article class="dish-card"><div class="dish-body"><h3>ساندويتش شاورما وكباب</h3><p>خبز محشو بلحم أو دجاج متبل، فريت، وصوص</p><span class="price">400 د.ج</span></div></article>
-<article class="dish-card"><div class="dish-body"><h3>بانيني دجاج وتونة</h3><p>خبز محمّص بحشوة دجاج أو تونة مع جبن</p><span class="price">380 د.ج</span></div></article>
-<article class="dish-card"><div class="dish-body"><h3>فريكاسي بيض وتونة</h3><p>ساندويتش سريع بالبيض، التونة، الزيتون، والهريسة</p><span class="price">250 د.ج</span></div></article>
+<article class="dish-card" data-id="fast-food_0_تاكوس دجاج" data-name="تاكوس دجاج" data-price="550"><div class="dish-body"><h3>تاكوس دجاج</h3><p>تورتيلا، دجاج متبل، فريت، وصوص جبن</p><div class="dish-foot"><span class="price">550 د.ج</span><button type="button" class="add-btn" onclick="addToOrder(this)">+ أضف للطلب</button></div></div></article>
+<article class="dish-card" data-id="fast-food_1_برغر كلاسيك" data-name="برغر كلاسيك" data-price="450"><div class="dish-body"><h3>برغر كلاسيك</h3><p>خبز بريوش، لحم مشوي، جبن، خس، وصوص</p><div class="dish-foot"><span class="price">450 د.ج</span><button type="button" class="add-btn" onclick="addToOrder(this)">+ أضف للطلب</button></div></div></article>
+<article class="dish-card" data-id="fast-food_2_ساندويتش شاورما وكباب" data-name="ساندويتش شاورما وكباب" data-price="400"><div class="dish-body"><h3>ساندويتش شاورما وكباب</h3><p>خبز محشو بلحم أو دجاج متبل، فريت، وصوص</p><div class="dish-foot"><span class="price">400 د.ج</span><button type="button" class="add-btn" onclick="addToOrder(this)">+ أضف للطلب</button></div></div></article>
+<article class="dish-card" data-id="fast-food_3_بانيني دجاج وتونة" data-name="بانيني دجاج وتونة" data-price="380"><div class="dish-body"><h3>بانيني دجاج وتونة</h3><p>خبز محمّص بحشوة دجاج أو تونة مع جبن</p><div class="dish-foot"><span class="price">380 د.ج</span><button type="button" class="add-btn" onclick="addToOrder(this)">+ أضف للطلب</button></div></div></article>
+<article class="dish-card" data-id="fast-food_4_فريكاسي بيض وتونة" data-name="فريكاسي بيض وتونة" data-price="250"><div class="dish-body"><h3>فريكاسي بيض وتونة</h3><p>ساندويتش سريع بالبيض، التونة، الزيتون، والهريسة</p><div class="dish-foot"><span class="price">250 د.ج</span><button type="button" class="add-btn" onclick="addToOrder(this)">+ أضف للطلب</button></div></div></article>
 </div></section>
 <section class="menu-section" data-cat="desserts-pastries"><h2>حلويات ومعجنات تقليدية</h2><div class="dish-grid">
-<article class="dish-card"><div class="dish-body"><h3>سفنج</h3><p>عجين مقلي خفيف ومقرمش يُقدّم ساخناً مع السكر أو العسل</p><span class="price">100 د.ج</span></div></article>
-<article class="dish-card"><div class="dish-body"><h3>رفيس وطمينة</h3><p>تحلية تقليدية بالسميد المحمص والزبدة والعسل</p><span class="price">250 د.ج</span></div></article>
-</div></section>
-    </main>
+<article class="dish-card" data-id="desserts-pastries_0_سفنج" data-name="سفنج" data-price="100"><div class="dish-body"><h3>سفنج</h3><p>عجين مقلي خفيف ومقرمش يُقدّم ساخناً مع السكر أو العسل</p><div class="dish-foot"><span class="price">100 د.ج</span><button type="button" class="add-btn" onclick="addToOrder(this)">+ أضف للطلب</button></div></div></article>
+<article class="dish-card" data-id="desserts-pastries_1_رفيس وطمينة" data-name="رفيس وطمينة" data-price="250"><div class="dish-body"><h3>رفيس وطمينة</h3><p>تحلية تقليدية بالسميد المحمص والزبدة والعسل</p><div class="dish-foot"><span class="price">250 د.ج</span><button type="button" class="add-btn" onclick="addToOrder(this)">+ أضف للطلب</button></div></div></article>
+</div></section></main>
+    <footer>تم التطوير بواسطة <strong>Belkacem314</strong> • Belkacem food</footer>
   </div>
+  <div class="cart-bar" id="cart-bar">
+    <span id="cart-summary">السلة فارغة — اختر أطباقك للطلب</span>
+    <button type="button" onclick="sendOrderWhatsApp()">إرسال الطلب</button>
+  </div>
+  <script>
+    var PHONE = "213791097540";
+    var SHOP_NAME = "Belkacem food";
+    var cart = {};
+    document.querySelectorAll('.cat-tab').forEach(function(btn) {
+      btn.addEventListener('click', function() {
+        var cat = btn.getAttribute('data-cat');
+        document.querySelectorAll('.cat-tab').forEach(function(b) { b.classList.toggle('active', b === btn); b.setAttribute('aria-selected', b === btn ? 'true' : 'false'); });
+        document.querySelectorAll('.menu-section').forEach(function(sec) { sec.classList.toggle('hidden', cat !== 'all' && sec.getAttribute('data-cat') !== cat); });
+      });
+    });
+    function renderCart() {
+      var keys = Object.keys(cart), totalQty = 0, totalPrice = 0;
+      keys.forEach(function(k) { totalQty += cart[k].qty; totalPrice += cart[k].qty * cart[k].price; });
+      document.getElementById('cart-summary').textContent = totalQty ? ('الأطباق: ' + totalQty + ' • المجموع: ' + totalPrice + ' د.ج') : 'السلة فارغة — اختر أطباقك للطلب';
+    }
+    function addToOrder(btn) {
+      var card = btn.closest('.dish-card'), id = card.getAttribute('data-id'), name = card.getAttribute('data-name'), price = parseInt(card.getAttribute('data-price') || '0', 10) || 0;
+      if (!cart[id]) cart[id] = { name: name, price: price, qty: 0 };
+      cart[id].qty += 1;
+      renderCart();
+    }
+    function sendOrderWhatsApp() {
+      var keys = Object.keys(cart), lines = ['طلب جديد من ' + SHOP_NAME + ':'], total = 0;
+      keys.forEach(function(k) { var it = cart[k], sub = it.qty * it.price; total += sub; lines.push('- ' + it.name + ' × ' + it.qty + ' (' + sub + ' د.ج)'); });
+      lines.push(keys.length ? ('المجموع: ' + total + ' د.ج') : 'أرغب في الاطلاع على الطلبات المتاحة.');
+      var text = encodeURIComponent(lines.join('
+'));
+      window.open(PHONE ? ('https://wa.me/' + PHONE + '?text=' + text) : ('https://wa.me/?text=' + text), '_blank', 'noopener');
+    }
+  </script>
 <!-- PWA_SW_START -->
 <script>
 if ('serviceWorker' in navigator) {
