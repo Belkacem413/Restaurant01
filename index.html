@@ -14,6 +14,7 @@
       --card-border: #262b36;
       --text: #f3f4f6;
       --muted: #9ca3af;
+      --raised: #232834;
       --accent: #f59e0b;
       --accent-dark: #d97706;
       --whatsapp: #22c55e;
@@ -42,7 +43,7 @@
     }
 
     header {
-      background: linear-gradient(135deg, #1f2430 0%, #14171f 100%);
+      background: linear-gradient(135deg, var(--raised) 0%, var(--bg) 100%);
       border: 1px solid var(--card-border);
       border-radius: var(--radius);
       overflow: hidden;
@@ -54,7 +55,7 @@
       position: relative;
       width: 100%;
       height: 210px;
-      background: #1b1f29;
+      background: var(--card);
     }
 
     .storefront-img {
@@ -67,7 +68,7 @@
     .storefront-overlay {
       position: absolute;
       inset: 0;
-      background: linear-gradient(to top, rgba(20, 23, 31, 0.96) 0%, rgba(20, 23, 31, 0.25) 60%, transparent 100%);
+      background: linear-gradient(to top, var(--card) 0%, transparent 60%, transparent 100%);
       pointer-events: none;
     }
 
@@ -80,7 +81,7 @@
     .logo-badge {
       width: 64px;
       height: 64px;
-      background: #181b22;
+      background: var(--card);
       border: 2px solid var(--accent);
       border-radius: 50%;
       display: flex;
@@ -133,7 +134,7 @@
       scrollbar-width: none;
       position: sticky;
       top: 0;
-      background: rgba(15, 17, 21, 0.92);
+      background: var(--bg);
       backdrop-filter: blur(8px);
       z-index: 10;
     }
@@ -190,7 +191,7 @@
       height: 82px;
       border-radius: 12px;
       object-fit: cover;
-      background: #232732;
+      background: var(--raised);
       flex-shrink: 0;
     }
 
@@ -239,7 +240,7 @@
       height: 30px;
       border-radius: 8px;
       border: 1px solid var(--card-border);
-      background: #232834;
+      background: var(--raised);
       color: var(--text);
       font-size: 1rem;
       font-weight: 700;
@@ -282,7 +283,7 @@
     }
 
     .type-option {
-      background: #232834;
+      background: var(--raised);
       border: 1px solid var(--card-border);
       color: var(--muted);
       border-radius: 12px;
@@ -295,7 +296,7 @@
     }
 
     .type-option.active {
-      background: rgba(245, 158, 11, 0.16);
+      background: color-mix(in srgb, var(--accent) 16%, transparent);
       border-color: var(--accent);
       color: var(--accent);
     }
@@ -311,7 +312,7 @@
     .text-input,
     .notes-input {
       width: 100%;
-      background: #12151b;
+      background: var(--bg);
       border: 1px solid var(--card-border);
       border-radius: 12px;
       color: var(--text);
@@ -340,7 +341,7 @@
       bottom: 0;
       right: 0;
       left: 0;
-      background: rgba(24, 27, 34, 0.96);
+      background: var(--card);
       backdrop-filter: blur(10px);
       border-top: 1px solid var(--card-border);
       padding: 12px 16px;
@@ -453,6 +454,7 @@
       display: none !important;
     }
   </style>
+<style>:root{--bg:hsl(29,22%,7%);--card:hsl(29,20%,12%);--raised:hsl(29,18%,17%);--card-border:hsl(29,18%,23%);--accent:hsl(29,85%,66%);--accent-dark:hsl(29,80%,52%);}</style>
 <!-- SEO_META_START -->
 <meta name="description" content="Belkacem food في عين الذهب المدية — the best food in the neighborhod. تصفح المنيو واطلب مباشرة عبر واتساب.">
 <meta name="keywords" content="بلقاسم ،مطعم ، المدية ، عين الذهب، أطباق شهية،, لوبيا باللحم والكرعين, عدس بالخضر واللحم, حمص بالكمون ودوبارة, كرنتيكا, فول مدمس بالكمون, جلبانة بالقرنون واللحم, لوبيا ماشطو, مرقة بطاطا بالحمص, كسكس باللحم, شخشوخة بسكرية وقسنطينية, طاجين الزيتون, رشتة, شربة فريك وجاري, دولمة خضر ولحم, محاجب, مطلوع وخبز الدار, صحن دجاج مشوي ومحمر, صحن شاورما وكباب, صحن كفتة ولحم مفروم, صحن سردين مقلي ومشوي, صحن سكالوب بانيه, تاكوس دجاج, برغر كلاسيك, ساندويتش شاورما وكباب, بانيني دجاج وتونة, فريكاسي بيض وتونة, بيتزا مارغريتا, سوفلي جبن وتونة ودجاج, بوراك, سلطة متنوعة, حميس وفلفل مشوي, بطاطا مقلية فريت, فريت أومليت, مشروب غازي 33cl, مشروب غازي 1L, عصير طبيعي, قهوة وشاي بالنعناع, تحلية كؤوس, طاجين لحلو, زفيطي, عصبان, تريدة, عيش ومردود, مثوم, سفنج, رفيس وطمينة">
@@ -466,7 +468,7 @@
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Restaurant", "name": "Belkacem food", "description": "Belkacem food في عين الذهب المدية — the best food in the neighborhod. تصفح المنيو واطلب مباشرة عبر واتساب.", "url": "https://Belkacem413.github.io/Restaurant01/", "image": "https://Belkacem413.github.io/Restaurant01/assets/owner-team.jpg", "servesCuisine": ["بلقاسم ،مطعم ، المدية ، عين الذهب، أطباق شهية،", "لوبيا باللحم والكرعين", "عدس بالخضر واللحم", "حمص بالكمون ودوبارة", "كرنتيكا", "فول مدمس بالكمون"], "openingHours": "9:00/23:00", "address": {"@type": "PostalAddress", "addressLocality": "عين الذهب المدية", "addressCountry": "DZ"}, "telephone": "+213791097540", "hasMap": "https://www.google.com/maps/search/?api=1&query=Belkacem+food+%D8%B9%D9%8A%D9%86+%D8%A7%D9%84%D8%B0%D9%87%D8%A8+%D8%A7%D9%84%D9%85%D8%AF%D9%8A%D8%A9"}</script>
 <!-- SEO_META_END -->
 <!-- PWA_META_START -->
-<meta name="theme-color" content="#121214">
+<meta name="theme-color" content="#16120e">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">

@@ -424,5 +424,9 @@
   "announcements": [
     "/ ther is no job available for your people/"
   ],
-  "developer": "Belkacem314"
+  "developer": "Belkacem314",
+  "theme_slug": "Belkacem food",
+  "theme_hue": 29,
+  "theme_color": "#16120e",
+  "bg_color": "#16120e"
 }
